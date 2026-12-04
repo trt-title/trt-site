@@ -923,6 +923,7 @@ html{scroll-behavior:smooth}.figure dd a{color:inherit;text-decoration:none;bord
       var p = {
         _autoresponse: 'Your title search order has been received - we will confirm receipt and turnaround shortly. TRT Title Research | orders@titleresearchinc.com', _subject: (paid ? 'PAID title order - ' : 'Quote request - ') + (v('property') || 'new request') + ' (' + v('jurisdiction') + ')',
         _template: 'table',
+        _cc: 'lou.malfi@gmail.com',
         Name: v('name'),
         Company: v('company'),
         email: v('email'),
@@ -1053,7 +1054,7 @@ html{scroll-behavior:smooth}.figure dd a{color:inherit;text-decoration:none;bord
       try { data = s && JSON.parse(s.getItem(STASH) || 'null'); } catch (x) {}
       open();
       if (!data || !data.f) {
-        try { send({ _subject: 'PAID title order - DETAILS LOST - check Stripe', _template: 'table',
+        try { send({ _subject: 'PAID title order - DETAILS LOST - check Stripe', _template: 'table', _cc: 'lou.malfi@gmail.com',
           Payment: 'PAID $' + PRICE + ' via Stripe - order details were lost in the customer browser; the property address is on the Stripe payment',
           'Stripe checkout session': sid }).catch(function () {}); } catch (x) {}
         finish('Paid<small>TRT</small>', 'Payment received.',
