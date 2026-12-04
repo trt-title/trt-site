@@ -968,7 +968,20 @@ html{scroll-behavior:smooth}.figure dd a{color:inherit;text-decoration:none;bord
 
     // Pre-listing: the order is only sent after PayPal confirms the $100 payment.
     var rendered = false;
+    var startedFor = '';
+    // 12/4 (Lou): email us the full order BEFORE payment, so a paid order can never arrive without its details.
+    var sendStarted = function () {
+      var key = [v('property'), v('email'), v('search_type')].join('|');
+      if (startedFor === key) return;
+      startedFor = key;
+      var p = payload(false);
+      p._subject = 'NEW ORDER (payment pending) - ' + (v('property') || 'new order') + ' (' + v('jurisdiction') + ')';
+      p.Payment = 'NOT YET PAID - customer is on the payment step now. Watch for the Stripe or PayPal payment email.';
+      delete p._autoresponse;
+      try { send(p).catch(function () {}); } catch (x) {}
+    };
     var showPayment = function () {
+      sendStarted();
       document.getElementById('osSumProp').textContent = v('property');
       payMsg.textContent = 'Your order is sent to us as soon as payment goes through.';
       show(2);
